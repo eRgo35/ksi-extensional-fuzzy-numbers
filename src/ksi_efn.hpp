@@ -108,6 +108,8 @@ namespace  ksi
    class triangular_efn : public extensional_fuzzy_number
    {
       public:
+         double core() const { return _core; }
+         double p() const { return _p; }
          triangular_efn () : triangular_efn(0.0, 0.0) {} 
          triangular_efn (const double number, const double p) : _core(number), _p(p) {}
          static double relation (const double x, const double core, const double p)
@@ -203,6 +205,8 @@ namespace  ksi
    class trapezoidal_efn : public extensional_fuzzy_number 
    {
       public:
+         double core() const { return _core; }
+         double p() const { return _p; }
          trapezoidal_efn () : trapezoidal_efn(0.0, 0.0) {} 
          trapezoidal_efn (const double number, const double p = 0) : _core(number), _p(p) {}
          static double relation (const double x, const double core, const double p, const double k)
@@ -298,6 +302,9 @@ namespace  ksi
    class triangular_asymmetric_efn  : public extensional_fuzzy_number
    {
       public:
+         double core() const { return _core; }
+         double p_left() const { return _p_left; }
+         double p_right() const { return _p_right; }
          triangular_asymmetric_efn () : triangular_asymmetric_efn(0.0, 0.0, 0.0) {} 
          triangular_asymmetric_efn (const double number, const double p_left = 0, const double p_right = 0) : _core(number), _p_left(p_left), _p_right(p_right) {}
          static double relation (const double x, const double core, const double p_left, const double p_right)
@@ -394,6 +401,8 @@ namespace  ksi
    class gaussian_efn  : public extensional_fuzzy_number
    {
       public:
+         double core() const { return _core; }
+         double p() const { return _p; }
          gaussian_efn () : gaussian_efn(0.0, 0.0) {} 
          gaussian_efn (const double number, const double p = 0) : _core(number), _p(p) {}; 
          static double relation (const double x, const double core, const double p)
@@ -490,6 +499,8 @@ namespace  ksi
    class expabs_efn  : public extensional_fuzzy_number
    {
       public:
+         double core() const { return _core; }
+         double p() const { return _p; }
          expabs_efn () : expabs_efn(0.0, 0.0) {} 
          expabs_efn (const double number, const double p = 0) : _core(number), _p(p) {}; 
          static double relation (const double x, const double core, const double p)
