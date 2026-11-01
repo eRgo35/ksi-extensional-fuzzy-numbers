@@ -11,8 +11,10 @@
  *              removed debug output from owa() and floyd_warshall();
  *              removed unreachable return in fuzzy_set_triangle::membership.
  *  2026-11-01  split from main.cpp into this header; added public getters
- *              (core, p, p_left, p_right); zero-spread guard extended to
- *              trapezoidal_efn and triangular_asymmetric_efn.
+ *              (core, p, p_left, p_right), operator< and
+ *              trapezoidal_efn::plateau_ratio(); zero-spread guard extended to
+ *              trapezoidal_efn and triangular_asymmetric_efn; owa() throws
+ *              std::runtime_error instead of std::string.
  *
  * Licensed under GPL-3.0, see LICENSE.
  */
