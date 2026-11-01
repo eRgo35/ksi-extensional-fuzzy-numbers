@@ -28,6 +28,7 @@
 #include <ostream>
 #include <random>
 #include <sstream>
+#include <stdexcept>
 #include <unordered_map>
 #include <vector>
 
@@ -654,7 +655,8 @@ namespace ksi
       {
          std::stringstream sos;
          sos << "Number of values (" << values.size() << ") does not match number of weights (" << weights.size() << ").";
-         throw sos.str();
+         // throw sos.str();
+         throw std::runtime_error(sos.str());
       }
 
       typename std::vector<T> X(values);
@@ -674,7 +676,8 @@ namespace ksi
       {
          std::stringstream sos;
          sos << "Number of values (" << values.size() << ") does not match number of weights (" << weights.size() << ").";
-         throw sos.str();
+         // throw sos.str();
+         throw std::runtime_error(sos.str());
       }
 
       typename std::vector<T> X(values);
