@@ -130,6 +130,7 @@ namespace ksi
       triangular_efn() : triangular_efn(0.0, 0.0) {}
       triangular_efn(const double number, const double p) : _core(number), _p(p) {}
       double core() const { return _core; }
+      bool operator<(const triangular_efn &r) const { return _core < r._core; }
       double p() const { return _p; }
       static double relation(const double x, const double core, const double p)
       {
@@ -226,6 +227,8 @@ namespace ksi
       trapezoidal_efn() : trapezoidal_efn(0.0, 0.0) {}
       trapezoidal_efn(const double number, const double p = 0) : _core(number), _p(p) {}
       double core() const { return _core; }
+      bool operator<(const trapezoidal_efn &r) const { return _core < r._core; }
+      static constexpr double plateau_ratio() { return _k; }
       double p() const { return _p; }
       static double relation(const double x, const double core, const double p, const double k)
       {
@@ -323,6 +326,7 @@ namespace ksi
       triangular_asymmetric_efn() : triangular_asymmetric_efn(0.0, 0.0, 0.0) {}
       triangular_asymmetric_efn(const double number, const double p_left = 0, const double p_right = 0) : _core(number), _p_left(p_left), _p_right(p_right) {}
       double core() const { return _core; }
+      bool operator<(const triangular_asymmetric_efn &r) const { return _core < r._core; }
       double p_left() const { return _p_left; }
       double p_right() const { return _p_right; }
       static double relation(const double x, const double core, const double p_left, const double p_right)
@@ -421,6 +425,7 @@ namespace ksi
       gaussian_efn() : gaussian_efn(0.0, 0.0) {}
       gaussian_efn(const double number, const double p = 0) : _core(number), _p(p) {};
       double core() const { return _core; }
+      bool operator<(const gaussian_efn &r) const { return _core < r._core; }
       double p() const { return _p; }
       static double relation(const double x, const double core, const double p)
       {
@@ -520,6 +525,7 @@ namespace ksi
       expabs_efn(const double number, const double p = 0) : _core(number), _p(p) {};
       double p() const { return _p; }
       double core() const { return _core; }
+      bool operator<(const expabs_efn &r) const { return _core < r._core; }
       static double relation(const double x, const double core, const double p)
       {
          if (p == 0.0)
