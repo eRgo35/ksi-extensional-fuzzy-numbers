@@ -1,4 +1,21 @@
 #pragma once
+
+/** Extensional fuzzy numbers — library part of main.cpp.
+ *
+ * @author Krzysztof Siminski (original code)
+ *
+ * Modified by Michał Czyż:
+ *  2026-06-01  relation() returns crisp equality for zero spread instead of
+ *              NaN (triangular_efn, gaussian_efn, expabs_efn); floyd_warshall
+ *              uses -1 as "no predecessor" (fixes print_paths crash);
+ *              removed debug output from owa() and floyd_warshall();
+ *              removed unreachable return in fuzzy_set_triangle::membership.
+ *  2026-11-01  split from main.cpp into this header; added public getters
+ *              (core, p, p_left, p_right); zero-spread guard extended to
+ *              trapezoidal_efn and triangular_asymmetric_efn.
+ *
+ * Licensed under GPL-3.0, see LICENSE.
+ */
 #include <algorithm>
 #include <chrono>
 #include <cmath>
