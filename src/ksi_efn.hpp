@@ -211,6 +211,8 @@ namespace  ksi
          trapezoidal_efn (const double number, const double p = 0) : _core(number), _p(p) {}
          static double relation (const double x, const double core, const double p, const double k)
          {
+            if (p == 0.0)
+               return (x == core) ? 1.0 : 0.0;
             return std::min (1.0, std::max (0.0, 1 - std::abs(x - core) / p) / (1 - k));
          }
          static double equal (const trapezoidal_efn & l, const trapezoidal_efn & r)
@@ -309,10 +311,10 @@ namespace  ksi
          triangular_asymmetric_efn (const double number, const double p_left = 0, const double p_right = 0) : _core(number), _p_left(p_left), _p_right(p_right) {}
          static double relation (const double x, const double core, const double p_left, const double p_right)
          {
-            if (x < core) 
-               return std::max (0.0, 1 - std::abs(x - core) / p_left);
-            else 
-               return std::max (0.0, 1 - std::abs(x - core) / p_right);
+            const double p = (x < core) ? p_left : p_right;
+            if (p == 0.0)
+               return (x == core) ? 1.0 : 0.0;
+            return std::max (0.0, 1 - std::abs(x - core) / p);
          }
          static double equal (const triangular_asymmetric_efn & l, const triangular_asymmetric_efn & r)
          {
