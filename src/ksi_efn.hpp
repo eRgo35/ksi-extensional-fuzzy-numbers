@@ -15,6 +15,10 @@
  *              trapezoidal_efn::plateau_ratio(); zero-spread guard extended to
  *              trapezoidal_efn and triangular_asymmetric_efn; owa() throws
  *              std::runtime_error instead of std::string.
+ *  2026-12-21  constructors throw std::invalid_argument for a negative spread
+ *              (all EFN types); floyd_warshall skips relaxations through an
+ *              infinite distance, as in Fig. 14 of the EFN paper (inf + x no
+ *              longer corrupts d).
  *
  * Licensed under GPL-3.0, see LICENSE.
  */
@@ -120,6 +124,14 @@ namespace ksi
    }
    /////////////////////////
 
+   // A spread (half of the support) cannot be negative.
+   inline double checked_spread(const double p)
+   {
+      if (p < 0.0)
+         throw std::invalid_argument("EFN spread p must not be negative");
+      return p;
+   }
+
    class extensional_fuzzy_number
    {
    public:
@@ -130,7 +142,7 @@ namespace ksi
    {
    public:
       triangular_efn() : triangular_efn(0.0, 0.0) {}
-      triangular_efn(const double number, const double p) : _core(number), _p(p) {}
+      triangular_efn(const double number, const double p) : _core(number), _p(checked_spread(p)) {}
       double core() const
       {
          return _core;
@@ -236,7 +248,7 @@ namespace ksi
    {
    public:
       trapezoidal_efn() : trapezoidal_efn(0.0, 0.0) {}
-      trapezoidal_efn(const double number, const double p = 0) : _core(number), _p(p) {}
+      trapezoidal_efn(const double number, const double p = 0) : _core(number), _p(checked_spread(p)) {}
       double core() const
       {
          return _core;
@@ -347,7 +359,7 @@ namespace ksi
    {
    public:
       triangular_asymmetric_efn() : triangular_asymmetric_efn(0.0, 0.0, 0.0) {}
-      triangular_asymmetric_efn(const double number, const double p_left = 0, const double p_right = 0) : _core(number), _p_left(p_left), _p_right(p_right) {}
+      triangular_asymmetric_efn(const double number, const double p_left = 0, const double p_right = 0) : _core(number), _p_left(checked_spread(p_left)), _p_right(checked_spread(p_right)) {}
       double core() const
       {
          return _core;
@@ -458,7 +470,7 @@ namespace ksi
    {
    public:
       gaussian_efn() : gaussian_efn(0.0, 0.0) {}
-      gaussian_efn(const double number, const double p = 0) : _core(number), _p(p) {};
+      gaussian_efn(const double number, const double p = 0) : _core(number), _p(checked_spread(p)) {};
       double core() const
       {
          return _core;
@@ -566,7 +578,7 @@ namespace ksi
    {
    public:
       expabs_efn() : expabs_efn(0.0, 0.0) {}
-      expabs_efn(const double number, const double p = 0) : _core(number), _p(p) {};
+      expabs_efn(const double number, const double p = 0) : _core(number), _p(checked_spread(p)) {};
       double p() const
       {
          return _p;
@@ -876,8 +888,12 @@ namespace ksi
          {
             for (const int i : node_indices)
             {
+               if (std::isinf(d[i][k].core()))
+                  continue;
                for (const int j : node_indices)
                {
+                  if (std::isinf(d[k][j].core()))
+                     continue;
                   T suma = d[i][k] + d[k][j];
                   if (T::less(suma, d[i][j]) > xi)
                   {
